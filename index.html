@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>חלון ביתי – גלעד פסטרנק | הזמנת ספר השירה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plaster-bg: #F6ECE2;
+      --plaster-warm: #EFE1D3;
+      --terracotta-recess: #E7C8B3;
+      --sill-stone: #A39282;
+      --wood-frame: #5B3E2B;
+      --wood-dark: #3D281B;
+      --cactus-sage: #4B6B4A;
+      --cactus-deep: #375237;
+      --title-burgundy: #7D362D;
+      --title-burgundy-dark: #5E251E;
+      --ink-primary: #2D221D;
+      --ink-secondary: #5E4E46;
+      --ink-muted: #86746B;
+      --card-surface: #FBF6F0;
+      --border-soft: rgba(91, 62, 43, 0.14);
+      --border-strong: rgba(125, 54, 45, 0.28);
+      --shadow-soft: 0 12px 32px rgba(61, 40, 27, 0.08);
+      --shadow-book: 0 24px 48px rgba(45, 34, 29, 0.16), 0 6px 14px rgba(45, 34, 29, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+.book-highlight {
+  font-weight: 700;
+  color: #5a1816;
+}
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--plaster-bg);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(231, 200, 179, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 24%, rgba(163, 146, 130, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(125, 54, 45, 0.06) 0%, transparent 50%);
+      color: var(--ink-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Frank Ruhl Libre', serif;
+    }
+
+    /* Top Subtle Bar */
+    .top-bar {
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(251, 246, 240, 0.72);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--title-burgundy);
+      font-family: 'Frank Ruhl Libre', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .window-icon {
+      width: 24px;
+      height: 28px;
+      border: 2px solid var(--wood-frame);
+      border-radius: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: 2px;
+      gap: 2px;
+      background: var(--terracotta-recess);
+      flex-shrink: 0;
+    }
+
+    .window-icon span {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 1px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--wood-frame);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--title-burgundy);
+      background: var(--plaster-warm);
+    }
+
+    .btn-cta-sm {
+      background: var(--title-burgundy);
+      color: #FFF9F4;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .btn-cta-sm:hover {
+      background: var(--title-burgundy-dark);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: 'David Libre', 'Frank Ruhl Libre', serif;
+      font-size: clamp(2.8rem, 5.2vw, 4.1rem);
+      color: var(--title-burgundy);
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-author {
+      font-size: 1.25rem;
+      color: var(--wood-frame);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .poetic-lead {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--ink-primary);
+      padding-right: 16px;
+      border-right: 3px solid var(--title-burgundy);
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: var(--title-burgundy);
+      color: #FFFDF9;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(125, 54, 45, 0.22);
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background: var(--title-burgundy-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--card-surface);
+      color: var(--wood-frame);
+      border: 1px solid var(--border-strong);
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .btn-secondary:hover {
+      background: var(--plaster-warm);
+    }
+
+    /* Book Cover Showcase */
+    .cover-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-frame {
+      position: relative;
+      background: var(--card-surface);
+      padding: 14px;
+      border-radius: 8px 16px 16px 8px;
+      box-shadow: var(--shadow-book);
+      border: 1px solid rgba(91, 62, 43, 0.15);
+      max-width: 390px;
+      width: 100%;
+    }
+
+    .book-frame::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      right: 14px;
+      width: 10px;
+      background: linear-gradient(to left, rgba(45, 34, 29, 0.22), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .book-cover-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    .cover-caption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* About & Sample Poems Section */
+    .story-section {
+      padding: 36px 0 54px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .surface-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .surface-card h2 {
+      font-size: 1.65rem;
+      color: var(--title-burgundy);
+      margin-bottom: 12px;
+    }
+
+    .surface-card p {
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .surface-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .poems-preview {
+      background: var(--plaster-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+
+    .poems-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .poems-header h2 {
+      font-size: 1.6rem;
+      color: var(--title-burgundy);
+    }
+
+    .poems-header span {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .poems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .poem-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .poem-card h3 {
+      font-size: 1.2rem;
+      color: var(--wood-frame);
+      margin-bottom: 10px;
+    }
+
+    .poem-stanza {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.02rem;
+      color: var(--ink-primary);
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    /* Checkout Section */
+    .checkout-section {
+      padding: 18px 0 72px;
+    }
+
+    .section-title-block {
+      margin-bottom: 24px;
+    }
+
+    .section-title-block h2 {
+      font-size: 2rem;
+      color: var(--title-burgundy);
+      margin-bottom: 6px;
+    }
+
+    .section-title-block p {
+      color: var(--ink-secondary);
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .step-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .step-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--title-burgundy);
+      color: #FFFDF9;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Edition Card */
+    .edition-box {
+      border: 2px solid var(--title-burgundy);
+      background: #FFFDFB;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .edition-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .edition-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .edition-price-box {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .edition-old-price {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--title-burgundy);
+    }
+
+    .edition-new-price {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--title-burgundy);
+    }
+
+    /* Quantity Control */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      background: var(--plaster-bg);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-surface);
+      color: var(--title-burgundy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--terracotta-recess);
+    }
+
+    .qty-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Delivery Options */
+    .delivery-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option-card {
+      border: 1.5px solid var(--border-soft);
+      background: var(--card-surface);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .option-card.active {
+      border-color: var(--title-burgundy);
+      background: #FFFDFB;
+      box-shadow: 0 0 0 3px rgba(125, 54, 45, 0.1);
+    }
+
+    .option-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .option-price {
+      color: var(--title-burgundy);
+      font-weight: 700;
+    }
+
+    .option-sub {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Form Fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--wood-frame);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(91, 62, 43, 0.25);
+      background: #FFFDFB;
+      color: var(--ink-primary);
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.96rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--title-burgundy);
+      box-shadow: 0 0 0 3px rgba(125, 54, 45, 0.1);
+    }
+
+    /* Summary & Payment Column */
+    .summary-card {
+      position: sticky;
+      top: 76px;
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+    }
+
+    .summary-line.total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding-top: 6px;
+    }
+
+    .summary-line.total span:last-child {
+      color: var(--title-burgundy);
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.5rem;
+    }
+
+    /* Payment Tabs */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-tab {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--plaster-bg);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      color: var(--ink-primary);
+      font-family: 'Heebo', sans-serif;
+      transition: all 0.18s ease;
+    }
+
+    .pay-tab.active {
+      background: #FFFDFB;
+      border-color: var(--title-burgundy);
+      color: var(--title-burgundy);
+      box-shadow: 0 4px 12px rgba(125, 54, 45, 0.08);
+    }
+
+    .pay-box {
+      background: var(--plaster-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pay-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(91, 62, 43, 0.18);
+      font-size: 0.93rem;
+    }
+
+    .pay-detail-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .paybox-promo-box {
+      background: #FFFDFB;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      line-height: 1.65;
+    }
+
+    .paybox-promo-box a {
+      color: var(--title-burgundy);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--card-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--title-burgundy);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Heebo', sans-serif;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--terracotta-recess);
+    }
+
+    .pay-steps {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .order-confirmation {
+      display: none;
+      margin-top: 18px;
+      background: rgba(75, 107, 74, 0.1);
+      border: 1px solid rgba(75, 107, 74, 0.35);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .order-confirmation.visible {
+      display: block;
+    }
+
+    .order-confirmation h3 {
+      color: var(--cactus-deep);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-box-code {
+      background: #FFFDFB;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+      white-space: pre-line;
+      margin: 10px 0 12px;
+      color: var(--ink-primary);
+    }
+
+    /* Settings Drawer / Modal */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 34, 29, 0.45);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: -12px 0 36px rgba(45, 34, 29, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .drawer-header h3 {
+      font-size: 1.35rem;
+      color: var(--title-burgundy);
+    }
+
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border-soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--wood-dark);
+      color: #FFFDF9;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .checkout-layout,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .poems-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        position: static;
+      }
+      .hero {
+        padding-top: 28px;
+        gap: 28px;
+      }
+      .cover-stage {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .delivery-options,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand-mark">
+        <span class="window-icon" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="navBookTitle">חלון ביתי</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" onclick="openSettings()">⚙️ הגדרות ביט / פייבוקס</button>
+        <a href="#order" class="btn-cta-sm">להזמנת הספר</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1 id="heroTitle">חלון ביתי</h1>
+        <div class="hero-author" id="heroAuthor">ספר שירה מאת גלעד פסטרנק</div>
+
+        <p class="poetic-lead">
+          יש בתים שאנחנו גרים בהם.<br>
+          ויש בתים שאנחנו נושאים איתנו.<br>
+          כל שיר הוא חלון.<br>
+          וכל חלון הוא בית.
+        </p>
+
+        <a href="#order" class="btn-primary">לרכישת הספר · <del>₪59</del> <span>₪49</span></a>
+      </div>
+
+      <div class="cover-stage">
+        <div class="book-frame">
+          <img
+            src="cover1.png"
+            alt="כריכת הספר חלון ביתי מאת גלעד פסטרנק"
+            class="book-cover-img"
+          />
+        </div>
+            </div>
+    </section>
+
+    <!-- About & Poems -->
+    <section class="story-section" id="about">
+      <div class="story-grid">
+        <article class="surface-card">
+          <h2>על הספר</h2>
+          <p>
+            
+<p>
+  חלון ביתי — הוא אוסף של ארבעים שירים שנכתבו לאורך תחנות החיים: משפחה, חברות, אובדן, הורות, מילואים, תקווה וגעגוע.<br>
+  הספר מתאר את מסע החיים על שלל הגוונים שצובעים אותו — היפים יותר והיפים פחות.<br>
+  <span class="book-highlight">זהו לא ספר שירים שצריך לקרוא, זהו ספר שירים שצריך להרגיש..</span>
+</p>     </p>
+        </article>
+
+        <article class="surface-card">
+          <h2>על המחבר </h2>
+          <p>
+            גלעד פסטרנק הוא בן זוג, אבא, חבר וכותב.<br>
+לקראת יום הולדתו הארבעים, בחר המשורר לפתוח את המגירה ולהוציא ארבעים שירים.<br>
+ארבעים חלונות לרגעים שעיצבו את האדם שהוא היום.
+          </p>
+          <p>
+          </p>
+        </article>
+      </div>
+
+
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section" id="order">
+      <div class="section-title-block">
+        <h2>הזמנת הספר</h2>
+        <p>בחר כמות ואופן קבלה, מלא את פרטי ההזמנה והשלם תשלום בביט או בפייבוקס.</p>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Left Column: Order Steps -->
+        <div class="surface-card">
+          <div class="step-block">
+            <div class="step-label">
+              <span class="step-num">1</span>
+              <span>מהדורה וכמות</span>
+            </div>
+
+            <div class="edition-box">
+              <div>
+                <div class="edition-title">חלון ביתי – מהדורה רגילה</div>
+                <div class="edition-desc">ספר שירה מודפס  מאת גלעד פסטרנק</div>
+              </div>
+              <div class="edition-price-box">
+                <span class="edition-new-price"><del>₪59</del> <span class="price-amount">₪49</span></span>
+              </div>
+            </div>
+
+            <div class="qty-row">
+              <strong>כמות עותקים:</strong>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" onclick="changeQty(-1)" aria-label="הפחת עותק">−</button>
+                <span class="qty-val" id="qtyDisplay">1</span>
+                <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="הוסף עותק">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-label">
+              <span class="step-num">2</span>
+              <span>אופן קבלת הספר</span>
+            </div>
+
+            <div class="delivery-options">
+              <div class="option-card active" id="optPickup" onclick="selectDelivery('pickup')">
+                <div class="option-top">
+                  <span>איסוף עצמי</span>
+                  <span class="option-price">₪0</span>
+                </div>
+                <div class="option-sub">בתיאום לאחר ההזמנה</div>
+              </div>
+
+              <div class="option-card" id="optShipping" onclick="selectDelivery('shipping')">
+                <div class="option-top">
+                  <span>משלוח</span>
+                  <span class="option-price">₪20</span>
+                </div>
+                <div class="option-sub">עלות משלוח  להזמנה</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-label">
+              <span class="step-num">3</span>
+              <span>פרטי המזמין/ה</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="buyerName">שם מלא *</label>
+                <input type="text" id="buyerName" placeholder="לדוגמה: נועה כהן" oninput="updateSummary()" />
+              </div>
+
+              <div class="field-group">
+                <label for="buyerPhone">טלפון / וואטסאפ *</label>
+                <input type="tel" id="buyerPhone" placeholder="050-0000000" oninput="updateSummary()" />
+              </div>
+
+              <div class="field-group full" id="addressGroup" style="display: none;">
+                <label for="buyerAddress">כתובת מלאה למשלוח (רחוב, מספר, עיר ומיקוד) *</label>
+                <input type="text" id="buyerAddress" placeholder="רחוב, מספר בית, עיר..." oninput="updateSummary()" />
+              </div>
+
+              <div class="field-group full">
+                <label for="buyerNotes">הערות / הקדשה אישית (אופציונלי)</label>
+                <textarea id="buyerNotes" rows="2" placeholder="הקדשה לגלעד, העדפה לשעות איסוף או הערות למשלוח..." oninput="updateSummary()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Summary & Manual Bit / PayBox Payment -->
+        <div class="surface-card summary-card">
+          <h2 style="margin-bottom: 14px;">סיכום ותשלום</h2>
+
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span>מחיר ליחידה</span>
+              <span><del>₪59</del> <span>₪49</span></span>
+            </div>
+            <div class="summary-line">
+              <span>כמות ספרים</span>
+              <span id="sumQty">1</span>
+            </div>
+            <div class="summary-line">
+              <span>סכום ביניים לספרים</span>
+              <span id="sumBooks">₪49</span>
+            </div>
+            <div class="summary-line">
+              <span>אופן קבלה (<span id="sumDeliveryLabel">איסוף עצמי</span>)</span>
+              <span id="sumShipping">₪0</span>
+            </div>
+            <div class="summary-line total">
+              <span>סה״כ לתשלום</span>
+              <span id="sumTotal">₪49</span>
+            </div>
+          </div>
+
+          <div class="pay-tabs">
+            <button type="button" class="pay-tab active" id="tabBit" onclick="selectPayMethod('bit')">ביט (Bit)</button>
+            <button type="button" class="pay-tab" id="tabPaybox" onclick="selectPayMethod('paybox')">פייבוקס (PayBox)</button>
+          </div>
+
+          <div class="pay-box" id="bitBox">
+            <div class="pay-detail-row">
+              <span><strong>מספר טלפון לביט:</strong> <span id="bitPhoneDisplay">0545882969</span></span>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitPhoneDisplay').textContent, 'מספר הביט הועתק')">העתק</button>
+            </div>
+            <div class="pay-detail-row">
+              <span><strong>שם המוטב:</strong> <span id="bitNameDisplay">גלעד פסטרנק</span></span>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitNameDisplay').textContent, 'שם המוטב הועתק')">העתק</button>
+            </div>
+            <div class="pay-detail-row">
+              <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay"> ₪49 ללא משלוח/₪69  כולל משלוח</span></span>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
+            </div>
+            <div class="pay-steps">
+              1. פתח את אפליקציית <strong>ביט</strong> והעבר את הסכום המדויק.<br>
+              2. ציין בהעברה את שמך והמילה ״חלון ביתי״.<br>
+              3. לחץ למטה על ״אישור פרטי ההזמנה״ להפקת סיכום מסודר.
+            </div>
+          </div>
+
+          <div class="pay-box" id="payboxBox" style="display: none;">
+            <div class="paybox-promo-box">
+              השימוש ב-PayBox חינם!<br>
+              מחכים לך בקבוצת "חלון ביתי- גלעד פסטרנק",<br>
+              לחיצה להצטרפות לקבוצה:<br>
+              <a href="https://links.payboxapp.com/CXuNE5br68b" target="_blank" rel="noopener noreferrer" id="payboxLinkDisplay">https://links.payboxapp.com/CXuNE5br68b</a>
+            </div>
+            <div class="pay-detail-row">
+              <span><strong>שם הקבוצה:</strong> <span id="payboxGroupDisplay">חלון ביתי- גלעד פסטרנק</span></span>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('payboxGroupDisplay').textContent, 'שם הקבוצה הועתק')">העתק</button>
+            </div>
+            <div class="pay-detail-row">
+              <span><strong>סכום להעברה:</strong> <span id="payboxAmountDisplay">₪49</span></span>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('payboxAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
+            </div>
+            <div class="pay-steps">
+              1. הצטרפי לקבוצת <strong>PayBox</strong> דרך הקישור שלמעלה והעבירי את הסכום המדויק.<br>
+              2. כתבי בהערת התשלום את שמך המלא ואופן הקבלה (משלוח / איסוף עצמי).<br>
+              3. לחצי למטה על ״אישור פרטי ההזמנה״ להפקת סיכום להעתקה או לשליחה.
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" style="width: 100%;" onclick="submitOrder()">אישור פרטי ההזמנה</button>
+
+          <div class="order-confirmation" id="orderConfirmation">
+            <h3>פרטי ההזמנה מוכנים</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-secondary);">
+              העתיקי את הסיכום ושלחי אותו בוואטסאפ או בהודעה יחד עם אישור ההעברה בביט או בפייבוקס:
+            </p>
+            <div class="summary-box-code" id="orderSummaryText"></div>
+            <button type="button" class="btn-secondary" style="width: 100%;" onclick="copyOrderSummary()">העתקת סיכום ההזמנה</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="yearSpan"></span> חלון ביתי – גלעד פסטרנק · כל הזכויות שמורות
+    </div>
+  </footer>
+
+  <!-- Payment Settings Drawer -->
+  <div class="drawer-backdrop" id="settingsBackdrop" onclick="closeSettingsOnBackdrop(event)">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>הגדרות תשלום (ביט / פייבוקס)</h3>
+        <button type="button" class="close-btn" onclick="closeSettings()" aria-label="סגור">✕</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+        כאן אפשר לעדכן את פרטי הביט והפייבוקס שיוצגו לקונים בדף. השינויים נשמרים מקומית בדפדפן.
+      </p>
+
+      <div class="field-group">
+        <label for="cfgBitPhone">מספר טלפון לביט</label>
+        <input type="text" id="cfgBitPhone" />
+      </div>
+
+      <div class="field-group">
+        <label for="cfgBitName">שם מוטב בביט</label>
+        <input type="text" id="cfgBitName" />
+      </div>
+
+      <div class="field-group">
+        <label for="cfgPayboxGroup">שם קבוצת PayBox</label>
+        <input type="text" id="cfgPayboxGroup" />
+      </div>
+
+      <div class="field-group">
+        <label for="cfgPayboxLink">קישור להצטרפות לקבוצת PayBox</label>
+        <input type="text" id="cfgPayboxLink" />
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 8px;">
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="saveSettings()">שמירת הגדרות</button>
+        <button type="button" class="btn-secondary" onclick="resetSettings()">איפוס</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const UNIT_PRICE = 49;
+    const SHIPPING_FEE = 20;
+    const STORAGE_KEY = 'chalon_beiti_payment_cfg_v3';
+
+    const DEFAULT_CFG = {
+      bitPhone: '0545882969',
+      bitName: 'גלעד פסטרנק',
+      payboxGroup: 'חלון ביתי- גלעד פסטרנק',
+      payboxLink: 'https://links.payboxapp.com/CXuNE5br68b'
+    };
+
+    let state = {
+      qty: 1,
+      delivery: 'pickup', // 'pickup' | 'shipping'
+      payMethod: 'bit' // 'bit' | 'paybox'
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_CFG };
+        return { ...DEFAULT_CFG, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...DEFAULT_CFG };
+      }
+    }
+
+    function applyConfigToUI() {
+      const cfg = loadConfig();
+      document.getElementById('bitPhoneDisplay').textContent = cfg.bitPhone;
+      document.getElementById('bitNameDisplay').textContent = cfg.bitName;
+      document.getElementById('payboxGroupDisplay').textContent = cfg.payboxGroup;
+      const linkEl = document.getElementById('payboxLinkDisplay');
+      linkEl.textContent = cfg.payboxLink;
+      linkEl.href = cfg.payboxLink;
+    }
+
+    function openSettings() {
+      const cfg = loadConfig();
+      document.getElementById('cfgBitPhone').value = cfg.bitPhone;
+      document.getElementById('cfgBitName').value = cfg.bitName;
+      document.getElementById('cfgPayboxGroup').value = cfg.payboxGroup;
+      document.getElementById('cfgPayboxLink').value = cfg.payboxLink;
+      document.getElementById('settingsBackdrop').classList.add('open');
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsBackdrop').classList.remove('open');
+    }
+
+    function closeSettingsOnBackdrop(e) {
+      if (e.target.id === 'settingsBackdrop') {
+        closeSettings();
+      }
+    }
+
+    function saveSettings() {
+      const cfg = {
+        bitPhone: document.getElementById('cfgBitPhone').value.trim() || DEFAULT_CFG.bitPhone,
+        bitName: document.getElementById('cfgBitName').value.trim() || DEFAULT_CFG.bitName,
+        payboxGroup: document.getElementById('cfgPayboxGroup').value.trim() || DEFAULT_CFG.payboxGroup,
+        payboxLink: document.getElementById('cfgPayboxLink').value.trim() || DEFAULT_CFG.payboxLink
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      applyConfigToUI();
+      closeSettings();
+      showToast('הגדרות התשלום נשמרו');
+    }
+
+    function resetSettings() {
+      localStorage.removeItem(STORAGE_KEY);
+      applyConfigToUI();
+      openSettings();
+      showToast('ההגדרות אופסו לברירת המחדל');
+    }
+
+    function changeQty(delta) {
+      state.qty = Math.max(1, state.qty + delta);
+      document.getElementById('qtyDisplay').textContent = state.qty;
+      updateSummary();
+    }
+
+    function selectDelivery(mode) {
+      state.delivery = mode;
+      document.getElementById('optPickup').classList.toggle('active', mode === 'pickup');
+      document.getElementById('optShipping').classList.toggle('active', mode === 'shipping');
+      document.getElementById('addressGroup').style.display = mode === 'shipping' ? 'flex' : 'none';
+      updateSummary();
+    }
+
+    function selectPayMethod(method) {
+      state.payMethod = method;
+      document.getElementById('tabBit').classList.toggle('active', method === 'bit');
+      document.getElementById('tabPaybox').classList.toggle('active', method === 'paybox');
+      document.getElementById('bitBox').style.display = method === 'bit' ? 'block' : 'none';
+      document.getElementById('payboxBox').style.display = method === 'paybox' ? 'block' : 'none';
+    }
+
+    function getTotals() {
+      const booksTotal = state.qty * UNIT_PRICE;
+      const shippingTotal = state.delivery === 'shipping' ? SHIPPING_FEE : 0;
+      const grandTotal = booksTotal + shippingTotal;
+      return { booksTotal, shippingTotal, grandTotal };
+    }
+
+    function updateSummary() {
+      const { booksTotal, shippingTotal, grandTotal } = getTotals();
+      document.getElementById('sumQty').textContent = state.qty;
+      document.getElementById('sumBooks').textContent = `₪${booksTotal}`;
+      document.getElementById('sumDeliveryLabel').textContent = state.delivery === 'shipping' ? 'משלוח' : 'איסוף עצמי';
+      document.getElementById('sumShipping').textContent = `₪${shippingTotal}`;
+      document.getElementById('sumTotal').textContent = `₪${grandTotal}`;
+      document.getElementById('bitAmountDisplay').textContent = `₪${grandTotal}`;
+      document.getElementById('payboxAmountDisplay').textContent = `₪${grandTotal}`;
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const address = document.getElementById('buyerAddress').value.trim();
+      const notes = document.getElementById('buyerNotes').value.trim();
+
+      if (!name || !phone) {
+        showToast('נא למלא שם מלא וטלפון');
+        return;
+      }
+
+      if (state.delivery === 'shipping' && !address) {
+        showToast('נא למלא כתובת מלאה למשלוח');
+        return;
+      }
+
+      const { grandTotal } = getTotals();
+      const deliveryText = state.delivery === 'shipping' ? `משלוח (₪20) – ${address}` : 'איסוף עצמי (₪0)';
+      const payText = state.payMethod === 'bit' ? 'ביט (Bit)' : 'פייבוקס (PayBox)';
+
+      const lines = [
+        'הזמנת ספר השירה «חלון ביתי» – גלעד פסטרנק',
+        `שם: ${name}`,
+        `טלפון: ${phone}`,
+        `כמות עותקים: ${state.qty}`,
+        `אופן קבלה: ${deliveryText}`,
+        `סה״כ לתשלום: ₪${grandTotal}`,
+        `אמצעי תשלום: ${payText}`
+      ];
+
+      if (notes) {
+        lines.push(`הערות / הקדשה: ${notes}`);
+      }
+
+      document.getElementById('orderSummaryText').textContent = lines.join('
+');
+      document.getElementById('orderConfirmation').classList.add('visible');
+      document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('סיכום ההזמנה הוכן');
+    }
+
+    function copyOrderSummary() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      copyText(text, 'סיכום ההזמנה הועתק ללוח');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+    applyConfigToUI();
+    updateSummary();
+  </script>
+</body>
+</html>
