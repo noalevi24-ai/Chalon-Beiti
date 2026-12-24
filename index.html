@@ -1084,9 +1084,9 @@
               <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitNameDisplay').textContent, 'שם המוטב הועתק')">העתק</button>
             </div>
             <div class="pay-detail-row">
-              <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay"> ₪49 ללא משלוח/₪69  כולל משלוח</span></span>
-              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
-            </div>
+  <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay">₪49</span></span>
+  <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
+</div>
             <div class="pay-steps">
               1. פתח את אפליקציית <strong>ביט</strong> והעבר את הסכום המדויק.<br>
               2. ציין בהעברה את שמך והמילה ״חלון ביתי״.<br>
@@ -1268,31 +1268,44 @@
       updateSummary();
     }
 
-    function selectPayMethod(method) {
-      state.payMethod = method;
-      document.getElementById('tabBit').classList.toggle('active', method === 'bit');
-      document.getElementById('tabPaybox').classList.toggle('active', method === 'paybox');
-      document.getElementById('bitBox').style.display = method === 'bit' ? 'block' : 'none';
-      document.getElementById('payboxBox').style.display = method === 'paybox' ? 'block' : 'none';
+  function selectPayMethod(method) {
+      if (typeof state !== 'undefined') {
+        state.payMethod = method;
+      }
+      const tabBit = document.getElementById('tabBit');
+      const tabPaybox = document.getElementById('tabPaybox');
+      const bitBox = document.getElementById('bitBox');
+      const payboxBox = document.getElementById('payboxBox');
+
+      if (tabBit) tabBit.classList.toggle('active', method === 'bit');
+      if (tabPaybox) tabPaybox.classList.toggle('active', method === 'paybox');
+      if (bitBox) bitBox.style.display = method === 'bit' ? 'block' : 'none';
+      if (payboxBox) payboxBox.style.display = method === 'paybox' ? 'block' : 'none';
     }
 
-    function getTotals() {
-      const booksTotal = state.qty * UNIT_PRICE;
-      const shippingTotal = state.delivery === 'shipping' ? SHIPPING_FEE : 0;
-      const grandTotal = booksTotal + shippingTotal;
-      return { booksTotal, shippingTotal, grandTotal };
-    }
 
-    function updateSummary() {
-      const { booksTotal, shippingTotal, grandTotal } = getTotals();
-      document.getElementById('sumQty').textContent = state.qty;
-      document.getElementById('sumBooks').textContent = `₪${booksTotal}`;
-      document.getElementById('sumDeliveryLabel').textContent = state.delivery === 'shipping' ? 'משלוח' : 'איסוף עצמי';
-      document.getElementById('sumShipping').textContent = `₪${shippingTotal}`;
-      document.getElementById('sumTotal').textContent = `₪${grandTotal}`;
-      document.getElementById('bitAmountDisplay').textContent = `₪${grandTotal}`;
-      document.getElementById('payboxAmountDisplay').textContent = `₪${grandTotal}`;
-    }
+   function updateSummary() {
+    const subtotal = currentQty * BOOK_PRICE;
+    const isShipping = (deliveryMethod === 'shipping' || deliveryMethod === 'delivery');
+    const shippingFee = isShipping ? SHIPPING_COST : 0;
+    const total = subtotal + shippingFee;
+
+    const sumQtyEl = document.getElementById("sumQty");
+    const sumBooksEl = document.getElementById("sumBooks");
+    const sumDeliveryLabelEl = document.getElementById("sumDeliveryLabel");
+    const sumShippingEl = document.getElementById("sumShipping");
+    const sumTotalEl = document.getElementById("sumTotal");
+    const bitAmountEl = document.getElementById("bitAmountDisplay");
+    const payboxAmountEl = document.getElementById("payboxAmountDisplay");
+
+    if (sumQtyEl) sumQtyEl.textContent = currentQty;
+    if (sumBooksEl) sumBooksEl.textContent = "₪" + subtotal;
+    if (sumDeliveryLabelEl) sumDeliveryLabelEl.textContent = isShipping ? "משלוח" : "איסוף עצמי";
+    if (sumShippingEl) sumShippingEl.textContent = "₪" + shippingFee;
+    if (sumTotalEl) sumTotalEl.textContent = "₪" + total;
+    if (bitAmountEl) bitAmountEl.textContent = "₪" + total;
+    if (payboxAmountEl) payboxAmountEl.textContent = "₪" + total;
+  }
 
     function submitOrder() {
       const name = document.getElementById('buyerName').value.trim();
@@ -1328,50 +1341,125 @@
         lines.push(`הערות / הקדשה: ${notes}`);
       }
 
-      document.getElementById('orderSummaryText').textContent = lines.join('
-');
-      document.getElementById('orderConfirmation').classList.add('visible');
-      document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showToast('סיכום ההזמנה הוכן');
-    }
+    document.getElementById('orderSummaryText').textContent = lines.join('\n');
+document.getElementById('orderConfirmation').classList.add('visible');
+document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+showToast('סיכום ההזמנה הוכן');
+}
 
-    function copyOrderSummary() {
-      const text = document.getElementById('orderSummaryText').textContent;
-      copyText(text, 'סיכום ההזמנה הועתק ללוח');
-    }
+function copyOrderSummary() {
+const text = document.getElementById('orderSummaryText').textContent;
+copyText(text, 'סיכום ההזמנה הועתק ללוח');
+}
 
-    function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else {
-        fallbackCopy(text, msg);
-      }
-    }
+function copyText(text, msg) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(text).then(() => showToast(msg || 'הועתק')).catch(() => fallbackCopy(text, msg || 'הועתק'));
+} else {
+  fallbackCopy(text, msg || 'הועתק');
+}
+}
 
-    function fallbackCopy(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(msg);
-    }
+function fallbackCopy(text, msg) {
+const ta = document.createElement('textarea');
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+showToast(msg || 'הועתק');
+}
 
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
-    }
+let toastTimer = null;
+function showToast(message) {
+const toast = document.getElementById('toast');
+if (!toast) return;
+toast.textContent = message;
+toast.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+  toast.classList.remove('show');
+}, 2400);
+}
 
-    document.getElementById('yearSpan').textContent = new Date().getFullYear();
-    applyConfigToUI();
-    updateSummary();
-  </script>
+const BOOK_PRICE = 49;
+const SHIPPING_COST = 20;
+
+let currentQty = (typeof state !== 'undefined' && state.qty) ? state.qty : 1;
+let deliveryMethod = (typeof state !== 'undefined' && state.delivery) ? state.delivery : 'pickup';
+
+function changeQty(amount) {
+currentQty = Math.max(1, currentQty + amount);
+if (typeof state !== 'undefined') state.qty = currentQty;
+const qtyEl = document.getElementById('qtyDisplay');
+if (qtyEl) qtyEl.textContent = currentQty;
+updateSummary();
+}
+
+function selectDelivery(method) {
+deliveryMethod = method;
+if (typeof state !== 'undefined') state.delivery = method;
+
+const pickupCard = document.getElementById('optPickup');
+const shippingCard = document.getElementById('optShipping') || document.getElementById('optDelivery');
+const addressGroup = document.getElementById('addressGroup');
+const isShipping = (method === 'shipping' || method === 'delivery');
+
+if (pickupCard) pickupCard.classList.toggle('active', !isShipping);
+if (shippingCard) shippingCard.classList.toggle('active', isShipping);
+if (addressGroup) addressGroup.style.display = isShipping ? 'flex' : 'none';
+
+updateSummary();
+}
+
+function updateSummary() {
+const subtotal = currentQty * BOOK_PRICE;
+const isShipping = (deliveryMethod === 'shipping' || deliveryMethod === 'delivery');
+const shippingFee = isShipping ? SHIPPING_COST : 0;
+const total = subtotal + shippingFee;
+
+const sumQtyEl = document.getElementById('sumQty');
+const sumBooksEl = document.getElementById('sumBooks');
+const sumDeliveryLabelEl = document.getElementById('sumDeliveryLabel');
+const sumShippingEl = document.getElementById('sumShipping');
+const sumTotalEl = document.getElementById('sumTotal');
+const bitAmountEl = document.getElementById('bitAmountDisplay');
+const payboxAmountEl = document.getElementById('payboxAmountDisplay');
+
+if (sumQtyEl) sumQtyEl.textContent = currentQty;
+if (sumBooksEl) sumBooksEl.textContent = '₪' + subtotal;
+if (sumDeliveryLabelEl) sumDeliveryLabelEl.textContent = isShipping ? 'משלוח' : 'איסוף עצמי';
+if (sumShippingEl) sumShippingEl.textContent = '₪' + shippingFee;
+if (sumTotalEl) sumTotalEl.textContent = '₪' + total;
+if (bitAmountEl) bitAmountEl.textContent = '₪' + total;
+if (payboxAmountEl) payboxAmountEl.textContent = '₪' + total;
+}
+
+function selectPayMethod(method) {
+if (typeof state !== 'undefined') state.payMethod = method;
+
+const bitBox = document.getElementById('bitBox');
+const payboxBox = document.getElementById('payboxBox');
+const tabBit = document.getElementById('tabBit');
+const tabPaybox = document.getElementById('tabPaybox');
+
+if (method === 'paybox') {
+  if (bitBox) bitBox.style.display = 'none';
+  if (payboxBox) payboxBox.style.display = 'block';
+  if (tabBit) tabBit.classList.remove('active');
+  if (tabPaybox) tabPaybox.classList.add('active');
+} else {
+  if (bitBox) bitBox.style.display = 'block';
+  if (payboxBox) payboxBox.style.display = 'none';
+  if (tabBit) tabBit.classList.add('active');
+  if (tabPaybox) tabPaybox.classList.remove('active');
+}
+}
+
+const yearSpan = document.getElementById('yearSpan');
+if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+if (typeof applyConfigToUI === 'function') applyConfigToUI();
+updateSummary();
+</script>
 </body>
 </html>
