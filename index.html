@@ -1341,10 +1341,9 @@
         lines.push(`הערות / הקדשה: ${notes}`);
       }
 
-      document.getElementById('orderSummaryText').textContent = lines.join('\n');
+     document.getElementById('orderSummaryText').textContent = lines.join('\n');
       document.getElementById('orderConfirmation').classList.add('visible');
-      document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showToast('סיכום ההזמנה הוכן');
+      showToast('ההזמנה נשלחה בהצלחה!');
 
       sendOrderToSheet({
         fullName: name,
@@ -1356,6 +1355,10 @@
         total: `₪${grandTotal}`,
         notes: notes || ''
       });
+
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1500);
     } // <-- סוף פונקציית אישור ההזמנה
 
     const ORDERS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx6eepfXKKGJW-o_1PdbIuM52UCIiAEDwBxCEOGXe4sZKS8aO-7kvlnooqS3Pwx3A2qAQ/exec';
