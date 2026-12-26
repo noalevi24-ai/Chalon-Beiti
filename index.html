@@ -36,11 +36,11 @@
 }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
     html {
       scroll-behavior: smooth;
@@ -1177,101 +1177,46 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
+ <script>
     const UNIT_PRICE = 49;
-    const SHIPPING_FEE = 20;
-    const STORAGE_KEY = 'chalon_beiti_payment_cfg_v3';
+    const SHIPPING_COST = 20;
+    const ORDERS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx6eepfXKKGJW-o_1PdbIuM52UCIiAEDwBxCEOGXe4sZKS8aO-7kvlnooqS3Pwx3A2qAQ/exec';
 
-    const DEFAULT_CFG = {
-      bitPhone: '0545882969',
-      bitName: 'גלעד פסטרנק',
-      payboxGroup: 'חלון ביתי- גלעד פסטרנק',
-      payboxLink: 'https://links.payboxapp.com/CXuNE5br68b'
-    };
-
-    let state = {
+    const state = {
       qty: 1,
-      delivery: 'pickup', // 'pickup' | 'shipping'
-      payMethod: 'bit' // 'bit' | 'paybox'
+      delivery: 'pickup',
+      payMethod: 'bit'
     };
 
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...DEFAULT_CFG };
-        return { ...DEFAULT_CFG, ...JSON.parse(raw) };
-      } catch (e) {
-        return { ...DEFAULT_CFG };
-      }
-    }
-
-    function applyConfigToUI() {
-      const cfg = loadConfig();
-      document.getElementById('bitPhoneDisplay').textContent = cfg.bitPhone;
-      document.getElementById('bitNameDisplay').textContent = cfg.bitName;
-      document.getElementById('payboxGroupDisplay').textContent = cfg.payboxGroup;
-      const linkEl = document.getElementById('payboxLinkDisplay');
-      linkEl.textContent = cfg.payboxLink;
-      linkEl.href = cfg.payboxLink;
-    }
-
-    function openSettings() {
-      const cfg = loadConfig();
-      document.getElementById('cfgBitPhone').value = cfg.bitPhone;
-      document.getElementById('cfgBitName').value = cfg.bitName;
-      document.getElementById('cfgPayboxGroup').value = cfg.payboxGroup;
-      document.getElementById('cfgPayboxLink').value = cfg.payboxLink;
-      document.getElementById('settingsBackdrop').classList.add('open');
-    }
-
-    function closeSettings() {
-      document.getElementById('settingsBackdrop').classList.remove('open');
-    }
-
-    function closeSettingsOnBackdrop(e) {
-      if (e.target.id === 'settingsBackdrop') {
-        closeSettings();
-      }
-    }
-
-    function saveSettings() {
-      const cfg = {
-        bitPhone: document.getElementById('cfgBitPhone').value.trim() || DEFAULT_CFG.bitPhone,
-        bitName: document.getElementById('cfgBitName').value.trim() || DEFAULT_CFG.bitName,
-        payboxGroup: document.getElementById('cfgPayboxGroup').value.trim() || DEFAULT_CFG.payboxGroup,
-        payboxLink: document.getElementById('cfgPayboxLink').value.trim() || DEFAULT_CFG.payboxLink
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-      applyConfigToUI();
-      closeSettings();
-      showToast('הגדרות התשלום נשמרו');
-    }
-
-    function resetSettings() {
-      localStorage.removeItem(STORAGE_KEY);
-      applyConfigToUI();
-      openSettings();
-      showToast('ההגדרות אופסו לברירת המחדל');
+    function getTotals() {
+      const subtotal = state.qty * UNIT_PRICE;
+      const shipping = state.delivery === 'shipping' ? SHIPPING_COST : 0;
+      const grandTotal = subtotal + shipping;
+      return { subtotal, shipping, grandTotal };
     }
 
     function changeQty(delta) {
       state.qty = Math.max(1, state.qty + delta);
-      document.getElementById('qtyDisplay').textContent = state.qty;
+      const qtyEl = document.getElementById('qtyDisplay');
+      if (qtyEl) qtyEl.textContent = state.qty;
       updateSummary();
     }
 
     function selectDelivery(mode) {
       state.delivery = mode;
-      document.getElementById('optPickup').classList.toggle('active', mode === 'pickup');
-      document.getElementById('optShipping').classList.toggle('active', mode === 'shipping');
-      document.getElementById('addressGroup').style.display = mode === 'shipping' ? 'flex' : 'none';
+      const isShipping = mode === 'shipping';
+      const optPickup = document.getElementById('optPickup');
+      const optShipping = document.getElementById('optShipping');
+      const addressGroup = document.getElementById('addressGroup');
+
+      if (optPickup) optPickup.classList.toggle('active', !isShipping);
+      if (optShipping) optShipping.classList.toggle('active', isShipping);
+      if (addressGroup) addressGroup.style.display = isShipping ? 'flex' : 'none';
       updateSummary();
     }
 
-  function selectPayMethod(method) {
-      if (typeof state !== 'undefined') {
-        state.payMethod = method;
-      }
+    function selectPayMethod(method) {
+      state.payMethod = method;
       const tabBit = document.getElementById('tabBit');
       const tabPaybox = document.getElementById('tabPaybox');
       const bitBox = document.getElementById('bitBox');
@@ -1283,47 +1228,60 @@
       if (payboxBox) payboxBox.style.display = method === 'paybox' ? 'block' : 'none';
     }
 
+    function updateSummary() {
+      const { subtotal, shipping, grandTotal } = getTotals();
+      const isShipping = state.delivery === 'shipping';
 
-   function updateSummary() {
-    const subtotal = currentQty * BOOK_PRICE;
-    const isShipping = (deliveryMethod === 'shipping' || deliveryMethod === 'delivery');
-    const shippingFee = isShipping ? SHIPPING_COST : 0;
-    const total = subtotal + shippingFee;
+      const sumQty = document.getElementById('sumQty');
+      const sumBooks = document.getElementById('sumBooks');
+      const sumDeliveryLabel = document.getElementById('sumDeliveryLabel');
+      const sumShipping = document.getElementById('sumShipping');
+      const sumTotal = document.getElementById('sumTotal');
+      const bitAmount = document.getElementById('bitAmountDisplay');
+      const payboxAmount = document.getElementById('payboxAmountDisplay');
 
-    const sumQtyEl = document.getElementById("sumQty");
-    const sumBooksEl = document.getElementById("sumBooks");
-    const sumDeliveryLabelEl = document.getElementById("sumDeliveryLabel");
-    const sumShippingEl = document.getElementById("sumShipping");
-    const sumTotalEl = document.getElementById("sumTotal");
-    const bitAmountEl = document.getElementById("bitAmountDisplay");
-    const payboxAmountEl = document.getElementById("payboxAmountDisplay");
+      if (sumQty) sumQty.textContent = state.qty;
+      if (sumBooks) sumBooks.textContent = `₪${subtotal}`;
+      if (sumDeliveryLabel) sumDeliveryLabel.textContent = isShipping ? 'משלוח' : 'איסוף עצמי';
+      if (sumShipping) sumShipping.textContent = `₪${shipping}`;
+      if (sumTotal) sumTotal.textContent = `₪${grandTotal}`;
+      if (bitAmount) bitAmount.textContent = `₪${grandTotal}`;
+      if (payboxAmount) payboxAmount.textContent = `₪${grandTotal}`;
+    }
 
-    if (sumQtyEl) sumQtyEl.textContent = currentQty;
-    if (sumBooksEl) sumBooksEl.textContent = "₪" + subtotal;
-    if (sumDeliveryLabelEl) sumDeliveryLabelEl.textContent = isShipping ? "משלוח" : "איסוף עצמי";
-    if (sumShippingEl) sumShippingEl.textContent = "₪" + shippingFee;
-    if (sumTotalEl) sumTotalEl.textContent = "₪" + total;
-    if (bitAmountEl) bitAmountEl.textContent = "₪" + total;
-    if (payboxAmountEl) payboxAmountEl.textContent = "₪" + total;
-  }
+    function sendOrderToSheet(payload) {
+      if (!ORDERS_WEBHOOK_URL || ORDERS_WEBHOOK_URL.includes('הכתובת_האמיתית')) return;
+
+      fetch(ORDERS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {
+        // לא חוסם את חוויית המשתמש במקרה של תקלת רשת רגעית
+      });
+    }
 
     function submitOrder() {
-      const name = document.getElementById('buyerName').value.trim();
-      const phone = document.getElementById('buyerPhone').value.trim();
-      const address = document.getElementById('buyerAddress').value.trim();
-      const notes = document.getElementById('buyerNotes').value.trim();
+      const name = (document.getElementById('buyerName')?.value || '').trim();
+      const phone = (document.getElementById('buyerPhone')?.value || '').trim();
+      const address = (document.getElementById('buyerAddress')?.value || '').trim();
+      const notes = (document.getElementById('buyerNotes')?.value || '').trim();
 
-      if (!name || !phone) {
-        showToast('נא למלא שם מלא וטלפון');
+      if (!name) {
+        showToast('נא למלא שם מלא');
         return;
       }
-
+      if (!phone) {
+        showToast('נא למלא טלפון / וואטסאפ');
+        return;
+      }
       if (state.delivery === 'shipping' && !address) {
         showToast('נא למלא כתובת מלאה למשלוח');
         return;
       }
 
-    const { grandTotal } = getTotals();
+      const { grandTotal } = getTotals();
       const deliveryText = state.delivery === 'shipping' ? `משלוח (₪20) – ${address}` : 'איסוף עצמי (₪0)';
       const payText = state.payMethod === 'bit' ? 'ביט (Bit)' : 'פייבוקס (PayBox)';
 
@@ -1341,7 +1299,7 @@
         lines.push(`הערות / הקדשה: ${notes}`);
       }
 
-     document.getElementById('orderSummaryText').textContent = lines.join('\n');
+      document.getElementById('orderSummaryText').textContent = lines.join('\n');
       document.getElementById('orderConfirmation').classList.add('visible');
       showToast('ההזמנה נשלחה בהצלחה!');
 
@@ -1359,21 +1317,6 @@
       setTimeout(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 1500);
-    } // <-- סוף פונקציית אישור ההזמנה
-
-    const ORDERS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx6eepfXKKGJW-o_1PdbIuM52UCIiAEDwBxCEOGXe4sZKS8aO-7kvlnooqS3Pwx3A2qAQ/exec';
-
-    function sendOrderToSheet(payload) {
-      if (!ORDERS_WEBHOOK_URL || ORDERS_WEBHOOK_URL.includes('הכתובת_שלך')) return;
-
-      fetch(ORDERS_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(function () {
-        // לא חוסם את חוויית המשתמש אם יש בעיית רשת רגעית
-      });
     }
 
     function copyOrderSummary() {
@@ -1389,106 +1332,31 @@
       }
     }
 
-function fallbackCopy(text, msg) {
-const ta = document.createElement('textarea');
-ta.value = text;
-document.body.appendChild(ta);
-ta.select();
-document.execCommand('copy');
-document.body.removeChild(ta);
-showToast(msg || 'הועתק');
-}
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg || 'הועתק');
+    }
 
-let toastTimer = null;
-function showToast(message) {
-const toast = document.getElementById('toast');
-if (!toast) return;
-toast.textContent = message;
-toast.classList.add('show');
-clearTimeout(toastTimer);
-toastTimer = setTimeout(() => {
-  toast.classList.remove('show');
-}, 2400);
-}
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
 
-const BOOK_PRICE = 49;
-const SHIPPING_COST = 20;
-
-let currentQty = (typeof state !== 'undefined' && state.qty) ? state.qty : 1;
-let deliveryMethod = (typeof state !== 'undefined' && state.delivery) ? state.delivery : 'pickup';
-
-function changeQty(amount) {
-currentQty = Math.max(1, currentQty + amount);
-if (typeof state !== 'undefined') state.qty = currentQty;
-const qtyEl = document.getElementById('qtyDisplay');
-if (qtyEl) qtyEl.textContent = currentQty;
-updateSummary();
-}
-
-function selectDelivery(method) {
-deliveryMethod = method;
-if (typeof state !== 'undefined') state.delivery = method;
-
-const pickupCard = document.getElementById('optPickup');
-const shippingCard = document.getElementById('optShipping') || document.getElementById('optDelivery');
-const addressGroup = document.getElementById('addressGroup');
-const isShipping = (method === 'shipping' || method === 'delivery');
-
-if (pickupCard) pickupCard.classList.toggle('active', !isShipping);
-if (shippingCard) shippingCard.classList.toggle('active', isShipping);
-if (addressGroup) addressGroup.style.display = isShipping ? 'flex' : 'none';
-
-updateSummary();
-}
-
-function updateSummary() {
-const subtotal = currentQty * BOOK_PRICE;
-const isShipping = (deliveryMethod === 'shipping' || deliveryMethod === 'delivery');
-const shippingFee = isShipping ? SHIPPING_COST : 0;
-const total = subtotal + shippingFee;
-
-const sumQtyEl = document.getElementById('sumQty');
-const sumBooksEl = document.getElementById('sumBooks');
-const sumDeliveryLabelEl = document.getElementById('sumDeliveryLabel');
-const sumShippingEl = document.getElementById('sumShipping');
-const sumTotalEl = document.getElementById('sumTotal');
-const bitAmountEl = document.getElementById('bitAmountDisplay');
-const payboxAmountEl = document.getElementById('payboxAmountDisplay');
-
-if (sumQtyEl) sumQtyEl.textContent = currentQty;
-if (sumBooksEl) sumBooksEl.textContent = '₪' + subtotal;
-if (sumDeliveryLabelEl) sumDeliveryLabelEl.textContent = isShipping ? 'משלוח' : 'איסוף עצמי';
-if (sumShippingEl) sumShippingEl.textContent = '₪' + shippingFee;
-if (sumTotalEl) sumTotalEl.textContent = '₪' + total;
-if (bitAmountEl) bitAmountEl.textContent = '₪' + total;
-if (payboxAmountEl) payboxAmountEl.textContent = '₪' + total;
-}
-
-function selectPayMethod(method) {
-if (typeof state !== 'undefined') state.payMethod = method;
-
-const bitBox = document.getElementById('bitBox');
-const payboxBox = document.getElementById('payboxBox');
-const tabBit = document.getElementById('tabBit');
-const tabPaybox = document.getElementById('tabPaybox');
-
-if (method === 'paybox') {
-  if (bitBox) bitBox.style.display = 'none';
-  if (payboxBox) payboxBox.style.display = 'block';
-  if (tabBit) tabBit.classList.remove('active');
-  if (tabPaybox) tabPaybox.classList.add('active');
-} else {
-  if (bitBox) bitBox.style.display = 'block';
-  if (payboxBox) payboxBox.style.display = 'none';
-  if (tabBit) tabBit.classList.add('active');
-  if (tabPaybox) tabPaybox.classList.remove('active');
-}
-}
-
-const yearSpan = document.getElementById('yearSpan');
-if (yearSpan) yearSpan.textContent = new Date().getFullYear();
-if (typeof applyConfigToUI === 'function') applyConfigToUI();
-updateSummary();
-</script>
+    const yearSpan = document.getElementById('yearSpan');
+    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+    updateSummary();
+  </script>
 </body>
 </html>
