@@ -902,10 +902,10 @@
         <div class="hero-author" id="heroAuthor">ספר שירה מאת גלעד פסטרנק</div>
 
         <p class="poetic-lead">
-          יש בתים שאנחנו גרים בהם.<br>
+          "יש בתים שאנחנו גרים בהם.<br>
           ויש בתים שאנחנו נושאים איתנו.<br>
           כל שיר הוא חלון.<br>
-          וכל חלון הוא בית.
+          וכל חלון הוא בית."
         </p>
 
         <a href="#order" class="btn-primary">לרכישת הספר · <del>₪59</del> <span>₪49</span></a>
@@ -1323,7 +1323,7 @@
         return;
       }
 
-      const { grandTotal } = getTotals();
+    const { grandTotal } = getTotals();
       const deliveryText = state.delivery === 'shipping' ? `משלוח (₪20) – ${address}` : 'איסוף עצמי (₪0)';
       const payText = state.payMethod === 'bit' ? 'ביט (Bit)' : 'פייבוקס (PayBox)';
 
@@ -1341,24 +1341,50 @@
         lines.push(`הערות / הקדשה: ${notes}`);
       }
 
-    document.getElementById('orderSummaryText').textContent = lines.join('\n');
-document.getElementById('orderConfirmation').classList.add('visible');
-document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-showToast('סיכום ההזמנה הוכן');
-}
+      document.getElementById('orderSummaryText').textContent = lines.join('\n');
+      document.getElementById('orderConfirmation').classList.add('visible');
+      document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('סיכום ההזמנה הוכן');
 
-function copyOrderSummary() {
-const text = document.getElementById('orderSummaryText').textContent;
-copyText(text, 'סיכום ההזמנה הועתק ללוח');
-}
+      sendOrderToSheet({
+        fullName: name,
+        phone: phone,
+        qty: state.qty,
+        deliveryLabel: state.delivery === 'shipping' ? 'משלוח' : 'איסוף עצמי',
+        address: state.delivery === 'shipping' ? address : 'איסוף עצמי',
+        payMethod: payText,
+        total: `₪${grandTotal}`,
+        notes: notes || ''
+      });
+    } // <-- סוף פונקציית אישור ההזמנה
 
-function copyText(text, msg) {
-if (navigator.clipboard && navigator.clipboard.writeText) {
-  navigator.clipboard.writeText(text).then(() => showToast(msg || 'הועתק')).catch(() => fallbackCopy(text, msg || 'הועתק'));
-} else {
-  fallbackCopy(text, msg || 'הועתק');
-}
-}
+    const ORDERS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx6eepfXKKGJW-o_1PdbIuM52UCIiAEDwBxCEOGXe4sZKS8aO-7kvlnooqS3Pwx3A2qAQ/exec';
+
+    function sendOrderToSheet(payload) {
+      if (!ORDERS_WEBHOOK_URL || ORDERS_WEBHOOK_URL.includes('הכתובת_שלך')) return;
+
+      fetch(ORDERS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {
+        // לא חוסם את חוויית המשתמש אם יש בעיית רשת רגעית
+      });
+    }
+
+    function copyOrderSummary() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      copyText(text, 'סיכום ההזמנה הועתק ללוח');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg || 'הועתק')).catch(() => fallbackCopy(text, msg || 'הועתק'));
+      } else {
+        fallbackCopy(text, msg || 'הועתק');
+      }
+    }
 
 function fallbackCopy(text, msg) {
 const ta = document.createElement('textarea');
