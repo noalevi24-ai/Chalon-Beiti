@@ -1084,13 +1084,18 @@
               <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitNameDisplay').textContent, 'שם המוטב הועתק')">העתק</button>
             </div>
             <div class="pay-detail-row">
-  <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay">₪49</span></span>
-  <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
-</div>
+              <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay">₪49</span></span>
+              <button type="button" class="copy-btn" id="copyBitAmountBtn" onclick="copyText(`₪${getTotals().grandTotal}`, 'הסכום הועתק')">העתק</button>
+            </div>
+            <div style="margin: 10px 0;">
+              <a href="https://bit.co.il" target="_blank" rel="noopener noreferrer" draggable="false" class="btn-secondary" id="openBitLink" style="display: block; box-sizing: border-box; text-align: center; width: 100%;">
+                פתח את אפליקציית ביט (<span id="bitBtnAmount">₪49</span>)
+              </a>
+            </div>
             <div class="pay-steps">
-              1. פתח את אפליקציית <strong>ביט</strong> והעבר את הסכום המדויק.<br>
-              2. ציין בהעברה את שמך.<br>
-              3. לחץ למטה על ״אישור פרטי ההזמנה״ להפקת סיכום מסודר.
+1. לחץ על <strong>פתח את אפליקציית ביט</strong> או פתח את האפליקציה והעבר את הסכום המדויק.<br>
+2. ציין בהעברה את שמך.<br>
+3. לחץ למטה על ״אישור פרטי ההזמנה״ להפקת סיכום מסודר.
             </div>
           </div>
 
@@ -1228,7 +1233,7 @@
       if (payboxBox) payboxBox.style.display = method === 'paybox' ? 'block' : 'none';
     }
 
-    function updateSummary() {
+  function updateSummary() {
       const { subtotal, shipping, grandTotal } = getTotals();
       const isShipping = state.delivery === 'shipping';
 
@@ -1238,6 +1243,7 @@
       const sumShipping = document.getElementById('sumShipping');
       const sumTotal = document.getElementById('sumTotal');
       const bitAmount = document.getElementById('bitAmountDisplay');
+      const bitBtnAmount = document.getElementById('bitBtnAmount');
       const payboxAmount = document.getElementById('payboxAmountDisplay');
 
       if (sumQty) sumQty.textContent = state.qty;
@@ -1246,6 +1252,7 @@
       if (sumShipping) sumShipping.textContent = `₪${shipping}`;
       if (sumTotal) sumTotal.textContent = `₪${grandTotal}`;
       if (bitAmount) bitAmount.textContent = `₪${grandTotal}`;
+      if (bitBtnAmount) bitBtnAmount.textContent = `₪${grandTotal}`;
       if (payboxAmount) payboxAmount.textContent = `₪${grandTotal}`;
     }
 
@@ -1301,7 +1308,7 @@
 
       document.getElementById('orderSummaryText').textContent = lines.join('\n');
       document.getElementById('orderConfirmation').classList.add('visible');
-      showToast('קיבלתי את הפרטים.הספר בדרך אליך!');
+      showToast('קיבלתי את הבקשה. נא ודא/י תשלום והספר כבר בדרך אליך!');
 
       sendOrderToSheet({
         fullName: name,
