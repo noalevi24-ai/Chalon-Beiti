@@ -1078,7 +1078,7 @@
             <div class="paybox-promo-box" style="margin-bottom: 12px;">
               התשלום ב-<strong>Bit</strong> מתבצע להעברה למספר <strong>0545882969</strong> (גלעד פסטרנק) בסכום <strong id="bitBoxLinkAmount">₪49</strong>.<br>
               <span id="bitLinkIntro">למעבר ל-Bit:</span><br>
-              <a href="https://bit.co.il" target="_blank" rel="noopener noreferrer" id="bitActionLink">פתח את Bit</a>
+              <a href="https://bitpay.co.il/he" target="_blank" rel="noopener noreferrer" id="bitActionLink">פתח את Bit</a>
             </div>
             <div class="pay-detail-row">
               <span><strong>מספר טלפון לביט:</strong> <span id="bitPhoneDisplay">0545882969</span></span>
@@ -1268,10 +1268,10 @@ function updateBitLinkByDevice() {
         linkEl.textContent = 'פתח אפליקציית Bit';
         if (introEl) introEl.textContent = 'פתיחה ישירה באפליקציה (בנייד):';
       } else {
-        linkEl.href = 'https://bit.co.il';
+        linkEl.href = 'https://bitpay.co.il/he';
         linkEl.setAttribute('target', '_blank');
         linkEl.setAttribute('rel', 'noopener noreferrer');
-        linkEl.textContent = 'https://bit.co.il';
+        linkEl.textContent = 'https://bitpay.co.il/he';
         if (introEl) introEl.textContent = 'למעבר לאתר Bit:';
       }
     }
