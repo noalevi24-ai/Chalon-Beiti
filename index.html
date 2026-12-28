@@ -1074,11 +1074,11 @@
             <button type="button" class="pay-tab" id="tabPaybox" onclick="selectPayMethod('paybox')">פייבוקס (PayBox)</button>
           </div>
 
-   <div class="pay-box" id="bitBox">
+ <div class="pay-box" id="bitBox">
             <div class="paybox-promo-box" style="margin-bottom: 12px;">
               התשלום ב-<strong>Bit</strong> מתבצע להעברה למספר <strong>0545882969</strong> (גלעד פסטרנק) בסכום <strong id="bitBoxLinkAmount">₪49</strong>.<br>
-              למעבר ל-Bit:<br>
-              <a href="https://bitpay.co.il/he" target="_blank" rel="noopener noreferrer" id="bitLinkDisplay">https://bitpay.co.il/he</a>
+              <span id="bitLinkIntro">למעבר ל-Bit:</span><br>
+              <a href="https://bit.co.il" target="_blank" rel="noopener noreferrer" id="bitActionLink">פתח את Bit</a>
             </div>
             <div class="pay-detail-row">
               <span><strong>מספר טלפון לביט:</strong> <span id="bitPhoneDisplay">0545882969</span></span>
@@ -1090,7 +1090,7 @@
             </div>
             <div class="pay-detail-row">
               <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay">₪49</span></span>
-              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
+              <button type="button" class="copy-btn" id="copyBitAmountBtn" onclick="copyText(`₪${getTotals().grandTotal}`, 'הסכום הועתק')">העתק</button>
             </div>
             <div class="pay-steps">
 1. לחץ על קישור ה-<strong>Bit</strong> שלמעלה (או פתח את האפליקציה) והעבר את הסכום המדויק.<br>
@@ -1255,6 +1255,31 @@
       if (bitBoxLinkAmount) bitBoxLinkAmount.textContent = `₪${grandTotal}`;
       if (payboxAmount) payboxAmount.textContent = `₪${grandTotal}`;
     }
+function updateBitLinkByDevice() {
+      const linkEl = document.getElementById('bitActionLink');
+      const introEl = document.getElementById('bitLinkIntro');
+      if (!linkEl) return;
+
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+      if (isMobile) {
+        linkEl.href = 'bit://';
+        linkEl.removeAttribute('target');
+        linkEl.textContent = 'פתח אפליקציית Bit';
+        if (introEl) introEl.textContent = 'פתיחה ישירה באפליקציה (בנייד):';
+      } else {
+        linkEl.href = 'https://bit.co.il';
+        linkEl.setAttribute('target', '_blank');
+        linkEl.setAttribute('rel', 'noopener noreferrer');
+        linkEl.textContent = 'https://bit.co.il';
+        if (introEl) introEl.textContent = 'למעבר לאתר Bit:';
+      }
+    }
+
+    updateBitLinkByDevice();
+    window.addEventListener('resize', updateBitLinkByDevice);
+
+    function sendOrderToSheet(payload) {
 
     function sendOrderToSheet(payload) {
       if (!ORDERS_WEBHOOK_URL || ORDERS_WEBHOOK_URL.includes('הכתובת_האמיתית')) return;
