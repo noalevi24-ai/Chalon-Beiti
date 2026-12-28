@@ -1074,7 +1074,12 @@
             <button type="button" class="pay-tab" id="tabPaybox" onclick="selectPayMethod('paybox')">פייבוקס (PayBox)</button>
           </div>
 
-          <div class="pay-box" id="bitBox">
+   <div class="pay-box" id="bitBox">
+            <div class="paybox-promo-box" style="margin-bottom: 12px;">
+              התשלום ב-<strong>Bit</strong> מתבצע להעברה למספר <strong>0545882969</strong> (גלעד פסטרנק) בסכום <strong id="bitBoxLinkAmount">₪49</strong>.<br>
+              למעבר ל-Bit:<br>
+              <a href="https://bit.co.il" target="_blank" rel="noopener noreferrer" id="bitLinkDisplay">https://bit.co.il</a>
+            </div>
             <div class="pay-detail-row">
               <span><strong>מספר טלפון לביט:</strong> <span id="bitPhoneDisplay">0545882969</span></span>
               <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitPhoneDisplay').textContent, 'מספר הביט הועתק')">העתק</button>
@@ -1085,15 +1090,10 @@
             </div>
             <div class="pay-detail-row">
               <span><strong>סכום להעברה:</strong> <span id="bitAmountDisplay">₪49</span></span>
-              <button type="button" class="copy-btn" id="copyBitAmountBtn" onclick="copyText(`₪${getTotals().grandTotal}`, 'הסכום הועתק')">העתק</button>
-            </div>
-            <div style="margin: 10px 0;">
-              <a href="https://bit.co.il" target="_blank" rel="noopener noreferrer" draggable="false" class="btn-secondary" id="openBitLink" style="display: block; box-sizing: border-box; text-align: center; width: 100%;">
-                פתח את אפליקציית ביט (<span id="bitBtnAmount">₪49</span>)
-              </a>
+              <button type="button" class="copy-btn" onclick="copyText(document.getElementById('bitAmountDisplay').textContent, 'הסכום הועתק')">העתק</button>
             </div>
             <div class="pay-steps">
-1. לחץ על <strong>פתח את אפליקציית ביט</strong> או פתח את האפליקציה והעבר את הסכום המדויק.<br>
+1. לחץ על קישור ה-<strong>Bit</strong> שלמעלה (או פתח את האפליקציה) והעבר את הסכום המדויק.<br>
 2. ציין בהעברה את שמך.<br>
 3. לחץ למטה על ״אישור פרטי ההזמנה״ להפקת סיכום מסודר.
             </div>
@@ -1243,7 +1243,7 @@
       const sumShipping = document.getElementById('sumShipping');
       const sumTotal = document.getElementById('sumTotal');
       const bitAmount = document.getElementById('bitAmountDisplay');
-      const bitBtnAmount = document.getElementById('bitBtnAmount');
+      const bitBoxLinkAmount = document.getElementById('bitBoxLinkAmount');
       const payboxAmount = document.getElementById('payboxAmountDisplay');
 
       if (sumQty) sumQty.textContent = state.qty;
@@ -1252,7 +1252,7 @@
       if (sumShipping) sumShipping.textContent = `₪${shipping}`;
       if (sumTotal) sumTotal.textContent = `₪${grandTotal}`;
       if (bitAmount) bitAmount.textContent = `₪${grandTotal}`;
-      if (bitBtnAmount) bitBtnAmount.textContent = `₪${grandTotal}`;
+      if (bitBoxLinkAmount) bitBoxLinkAmount.textContent = `₪${grandTotal}`;
       if (payboxAmount) payboxAmount.textContent = `₪${grandTotal}`;
     }
 
