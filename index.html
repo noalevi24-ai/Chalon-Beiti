@@ -1280,8 +1280,6 @@ function updateBitLinkByDevice() {
     window.addEventListener('resize', updateBitLinkByDevice);
 
     function sendOrderToSheet(payload) {
-
-    function sendOrderToSheet(payload) {
       if (!ORDERS_WEBHOOK_URL || ORDERS_WEBHOOK_URL.includes('הכתובת_האמיתית')) return;
 
       fetch(ORDERS_WEBHOOK_URL, {
